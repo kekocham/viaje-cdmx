@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fin de año en CDMX · Itinerario</title>
+<meta name="description" content="Itinerario del viaje Fin de año en CDMX — dom 27 dic al sáb 2 ene, Ciudad de México." />
+<meta name="theme-color" content="#FAF6EF" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Fin de año en CDMX · Itinerario" />
+<meta property="og:description" content="7 días en CDMX con transporte público, comidas y visitas." />
+<style>
+:root{
+  --bg:#FAF6EF; --surface:#fff; --ink:#16150F; --muted:#6F6A5E;
+  --line:#E8E1D4; --accent:#C0392B; --accent-soft:#FBEAE7;
+  --visita:#C0392B; --comida:#B26B00; --traslado:#2C6E8F; --descanso:#6B4E9B;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+a{color:var(--accent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:44px 0 26px;text-align:center}
+.hero .emoji{font-size:46px;line-height:1}
+.hero h1{
+  margin:10px 0 6px;font-size:clamp(1.7rem,5.2vw,2.7rem);
+  letter-spacing:-.02em;line-height:1.1;
+}
+.hero .sub{margin:0;color:var(--muted);font-size:1rem}
+.hero .dates{
+  display:inline-block;margin-top:14px;padding:7px 16px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.9rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--muted);
+}
+.chip b{color:var(--ink);font-weight:600}
+
+/* ---------- Notas ---------- */
+details.notas{
+  margin:8px 0 26px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:0 18px;
+}
+details.notas summary{
+  cursor:pointer;padding:15px 0;font-weight:600;font-size:.92rem;list-style:none;
+  display:flex;align-items:center;gap:8px;
+}
+details.notas summary::-webkit-details-marker{display:none}
+details.notas summary::after{content:"＋";margin-left:auto;color:var(--muted)}
+details.notas[open] summary::after{content:"－"}
+details.notas p{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+
+/* ---------- Nav días ---------- */
+nav.days{
+  position:sticky;top:0;z-index:20;background:rgba(250,246,239,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  margin:0 -18px 26px;padding:10px 18px;
+}
+nav.days .rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+nav.days .rail::-webkit-scrollbar{display:none}
+nav.days a{
+  flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.78rem;
+  padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  white-space:nowrap;font-weight:600;
+}
+nav.days a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Día ---------- */
+section.day{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px;margin-bottom:20px;scroll-margin-top:74px;
+  box-shadow:0 18px 40px -34px rgba(20,20,19,.5);
+}
+.day-head{display:flex;gap:14px;align-items:flex-start}
+.day-num{
+  flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:1.05rem;
+}
+.day-head h2{margin:0;font-size:1.18rem;line-height:1.25;letter-spacing:-.01em}
+.day-head .date{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.day-resumen{margin:14px 0 0;color:var(--ink);font-size:.94rem}
+.day-nota{
+  margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 10px 10px 0;color:#6b2a22;font-size:.86rem;
+}
+.day-empty{margin:16px 0 0;color:var(--muted);font-size:.9rem;font-style:italic;text-align:center;padding:18px;border:1px dashed var(--line);border-radius:12px}
+
+/* ---------- Timeline ---------- */
+ol.timeline{list-style:none;margin:20px 0 0;padding:0;position:relative}
+ol.timeline::before{
+  content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line);
+}
+li.act{position:relative;padding:0 0 18px 30px}
+li.act:last-child{padding-bottom:0}
+li.act::before{
+  content:"";position:absolute;left:3px;top:6px;width:12px;height:12px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--dot,var(--line)) ;
+}
+li.act.t-visita{--dot:var(--visita)} li.act.t-comida{--dot:var(--comida)}
+li.act.t-traslado{--dot:var(--traslado)} li.act.t-descanso{--dot:var(--descanso)}
+.act-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.act-hora{font-variant-numeric:tabular-nums;font-weight:700;font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+.act-title{font-weight:600;font-size:.98rem;margin:0;flex:1 1 auto;min-width:180px}
+.act-lugar{color:var(--muted);font-size:.85rem;margin:2px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;font-size:.72rem;padding:3px 9px;
+  border-radius:999px;background:#F5F1E8;color:var(--muted);border:1px solid var(--line);
+}
+.tag.tipo{font-weight:600;background:transparent}
+.tag.tipo.visita{color:var(--visita);border-color:#EFD3CE}
+.tag.tipo.comida{color:var(--comida);border-color:#EFE0C4}
+.tag.tipo.traslado{color:var(--traslado);border-color:#CFE0E8}
+.tag.tipo.descanso{color:var(--descanso);border-color:#DFD6EE}
+.act-nota{margin:9px 0 0;font-size:.85rem;color:#4a4640}
+
+/* ---------- Footer ---------- */
+footer{padding:34px 0 54px;text-align:center;color:var(--muted);font-size:.78rem}
+footer p{margin:4px 0}
+
+@media (max-width:560px){
+  header.hero{padding:32px 0 20px}
+  section.day{padding:18px 16px;border-radius:14px}
+  .day-num{width:40px;height:40px;font-size:.95rem}
+  nav.days{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+}
+
+@media print{
+  nav.days,details.notas{display:none}
+  body{background:#fff}
+  section.day{box-shadow:none;break-inside:avoid;border-color:#ddd}
+  li.act{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="emoji">🎊</div>
+    <h1>Fin de año en CDMX</h1>
+    <p class="sub">Ciudad de México · itinerario día por día</p>
+    <div class="dates">dom 27 dic → sáb 2 ene</div>
+    <div class="chips">
+      <span class="chip">📅 <b>7 días</b></span>
+      <span class="chip">👥 <b>2 viajeros</b></span>
+      <span class="chip">🎯 <b>41 actividades</b></span>
+      <span class="chip">🚇 <b>Metro, Metrobús, Tren Ligero y camión</b></span>
+    </div>
+  </header>
+
+  <details class="notas">
+    <summary>Notas del plan</summary>
+    <p>Plan armado para transporte público y sin corretear: los museos grandes van con 2-3 h y los traslados largos con colchón. El 31 en la noche y todo el 1 de enero están bloqueados. Ajusté &quot;Zumaya&quot; como Museo Soumaya (Plaza Carso); si te referías a otro lugar, se cambia en un minuto. Lleva efectivo para Metro, camiones y trajineras, y confirma horarios en temporada de fiestas.</p>
+    <p>🏨 Base: Centro Histórico (ideal: cerca de Bellas Artes / Av. Juárez)</p>
+  </details>
+
+  <nav class="days" aria-label="Días del viaje">
+    <div class="rail">
+      <a href="#dia-1">Día 1 · dom 27 dic</a>
+      <a href="#dia-2">Día 2 · lun 28 dic</a>
+      <a href="#dia-3">Día 3 · mar 29 dic</a>
+      <a href="#dia-4">Día 4 · mié 30 dic</a>
+      <a href="#dia-5">Día 5 · jue 31 dic</a>
+      <a href="#dia-6">Día 6 · vie 1 ene</a>
+      <a href="#dia-7">Día 7 · sáb 2 ene</a>
+    </div>
+  </nav>
+
+    <section class="day" id="dia-1">
+    <div class="day-head">
+      <div class="day-num">1</div>
+      <div>
+        <h2>Llegada a CDMX</h2>
+        <p class="date">dom 27 de dic. 2026</p>
+      </div>
+    </div>
+    <p class="day-resumen">Noche de traslado. Solo check-in y dormir bien para arrancar el lunes.</p>
+    <p class="day-nota">💡 Si llegas muy noche, deja la mochila lista: el lunes arranca a las 9:30, sin madrugar de más.</p>
+    <ol class="timeline">
+      <li class="act t-descanso">
+        <div class="act-top">
+          <span class="act-hora">22:00</span>
+          <p class="act-title">Llegada y check-in</p>
+        </div>
+        <p class="act-lugar">Hotel en Centro Histórico</p>
+        <div class="meta">
+          <span class="tag tipo descanso">🛌 Descanso</span>
+          <span class="tag">⏱ 30 min</span>
+          
+          
+        </div>
+        <p class="act-nota">Deja el efectivo y la tarjeta del Metro a la mano. Nada más.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="day" id="dia-2">
+    <div class="day-head">
+      <div class="day-num">2</div>
+      <div>
+        <h2>Centro Histórico + Soumaya</h2>
+        <p class="date">lun 28 de dic. 2026</p>
+      </div>
+    </div>
+    <p class="day-resumen">Día light después del viaje: Bellas Artes, Casa de Correos, El Caballito y el Soumaya.</p>
+    <p class="day-nota">💡 El museo de Bellas Artes cierra los lunes, pero la fachada y la plaza son el plan. El Palacio Postal sí abre lunes y es gratis. Soumaya abre todos los días y también es gratis.</p>
+    <ol class="timeline">
+      <li class="act t-comida">
+        <div class="act-top">
+          <span class="act-hora">09:30</span>
+          <p class="act-title">Desayuno tranquilo</p>
+        </div>
+        <p class="act-lugar">Café cerca del hotel</p>
+        <div class="meta">
+          <span class="tag tipo comida">🌮 Comida</span>
+          <span class="tag">⏱ 45 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 $150-200</span>
+        </div>
+        <p class="act-nota">Sin prisa: el cuerpo viene de viaje nocturno.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">10:30</span>
+          <p class="act-title">Palacio de Bellas Artes</p>
+        </div>
+        <p class="act-lugar">Av. Juárez, Centro Histórico</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 45 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 Gratis (exterior)</span>
+        </div>
+        <p class="act-nota">Museo cerrado lunes. Ve la fachada de mármol, la plaza y la explanada; si el lobby está abierto, entra a ver la cúpula.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">11:30</span>
+          <p class="act-title">Palacio Postal (Casa de Correos)</p>
+        </div>
+        <p class="act-lugar">Tacuba 1, frente a Bellas Artes</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 45 min</span>
+          <span class="tag">🚇 A pie (3 min)</span>
+          <span class="tag">💵 Gratis</span>
+        </div>
+        <p class="act-nota">Entra a la escalera de Boari y manda una postal de recuerdo. Abre lunes a viernes.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">12:30</span>
+          <p class="act-title">Caminata a El Caballito</p>
+        </div>
+        <p class="act-lugar">Paseo de la Reforma / Bucareli</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 30 min</span>
+          <span class="tag">🚇 A pie (15-20 min)</span>
+          <span class="tag">💵 Gratis</span>
+        </div>
+        <p class="act-nota">Foto en la estatua de Carlos IV y vuelta por Reforma. Es la caminata más relajada del día.</p>
+      </li>
+      <li class="act t-comida">
+        <div class="act-top">
+          <span class="act-hora">13:15</span>
+          <p class="act-title">Comida en el Centro</p>
+        </div>
+        <p class="act-lugar">Fondas cerca de Reforma / Juárez</p>
+        <div class="meta">
+          <span class="tag tipo comida">🌮 Comida</span>
+          <span class="tag">⏱ 1 h 15 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 $250-350</span>
+        </div>
+        <p class="act-nota">Prueba una fonda de comida corrida; mañana toca madrugar para Teotihuacán.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">14:45</span>
+          <p class="act-title">Metro a Plaza Carso</p>
+        </div>
+        <p class="act-lugar">Metro Cuauhtémoc (L1) → Juanacatlán + caminata</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 35 min</span>
+          <span class="tag">🚇 Metro L1 + 12 min a pie</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        <p class="act-nota">Baja en Juanacatlán y camina sobre Av. Carlos Graef. También puedes tomar un Uber de 10 min.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">15:30</span>
+          <p class="act-title">Museo Soumaya</p>
+        </div>
+        <p class="act-lugar">Plaza Carso, Polanco</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 1 h 30 min</span>
+          
+          <span class="tag">💵 Gratis</span>
+        </div>
+        <p class="act-nota">Ve la colección de Rodin, Dalí y el edificio. Es gratis y no requiere reserva. Si vienes cansado, con 1 h basta.</p>
+      </li>
+      <li class="act t-descanso">
+        <div class="act-top">
+          <span class="act-hora">17:15</span>
+          <p class="act-title">Regreso y descanso</p>
+        </div>
+        <p class="act-lugar">Hotel</p>
+        <div class="meta">
+          <span class="tag tipo descanso">🛌 Descanso</span>
+          <span class="tag">⏱ 35 min</span>
+          <span class="tag">🚇 Metro L1</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        <p class="act-nota">Cena ligera cerca del hotel. Mañana salimos 6:45.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="day" id="dia-3">
+    <div class="day-head">
+      <div class="day-num">3</div>
+      <div>
+        <h2>Teotihuacán + Villa de Guadalupe + Tlatelolco</h2>
+        <p class="date">mar 29 de dic. 2026</p>
+      </div>
+    </div>
+    <p class="day-resumen">Día fuerte pero eficiente: todo está hacia el norte y se conecta con Metro.</p>
+    <p class="day-nota">💡 Sal temprano para evitar el sol y las filas. No se puede subir a las pirámides, pero el recorrido completo toma 4 h. Lleva agua, gorra, bloqueador y tenis. La Basílica abre hasta la noche y Tlatelolco se ve mejor al atardecer.</p>
+    <ol class="timeline">
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">06:45</span>
+          <p class="act-title">Salida al Terminal del Norte</p>
+        </div>
+        <p class="act-lugar">Metro Bellas Artes → La Raza → Autobuses del Norte</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 35 min</span>
+          <span class="tag">🚇 Metro L2 + L3 + L5</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        <p class="act-nota">Compra algo de desayunar en la terminal; allá hay menos opciones temprano.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">07:30</span>
+          <p class="act-title">Autobús a Teotihuacán</p>
+        </div>
+        <p class="act-lugar">Terminal Autobuses del Norte, corridas Autobuses Teotihuacanos</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 1 h</span>
+          <span class="tag">🚇 Autobús directo</span>
+          <span class="tag">💵 $60-70</span>
+        </div>
+        <p class="act-nota">Salen cada 15-30 min. Guarda el boleto de ida y pregunta la última corrida de regreso.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">09:00</span>
+          <p class="act-title">Zona arqueológica de Teotihuacán</p>
+        </div>
+        <p class="act-lugar">Pirámide del Sol, Calzada de los Muertos, Pirámide de la Luna y Templo de Quetzalcóatl</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 4 h</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 ≈$100</span>
+        </div>
+        <p class="act-nota">Recorrido sin corretear: Sol → Calzada → Luna → Quetzalcóatl. No se sube a las pirámides. Lleva agua y sombrero.</p>
+      </li>
+      <li class="act t-comida">
+        <div class="act-top">
+          <span class="act-hora">13:15</span>
+          <p class="act-title">Comida cerca de la entrada</p>
+        </div>
+        <p class="act-lugar">Restaurantes de la entrada / mercado del pueblo</p>
+        <div class="meta">
+          <span class="tag tipo comida">🌮 Comida</span>
+          <span class="tag">⏱ 45 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 $250-350</span>
+        </div>
+        <p class="act-nota">Come algo ligero; todavía queda tarde de Metro.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">14:00</span>
+          <p class="act-title">Regreso a la terminal</p>
+        </div>
+        <p class="act-lugar">Autobús Teotihuacán → Terminal del Norte</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 1 h</span>
+          <span class="tag">🚇 Autobús</span>
+          <span class="tag">💵 $60-70</span>
+        </div>
+        
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">15:20</span>
+          <p class="act-title">Metro a la Basílica</p>
+        </div>
+        <p class="act-lugar">Autobuses del Norte → La Raza → Deportivo 18 de Marzo → La Villa</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 25 min</span>
+          <span class="tag">🚇 Metro L5 + L3 + L6</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        <p class="act-nota">También es un taxi de 10 min si vienes muerto.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">16:00</span>
+          <p class="act-title">Villa de Guadalupe</p>
+        </div>
+        <p class="act-lugar">Basílica de Guadalupe y Capilla del Pocito</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 1 h 45 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 Gratis</span>
+        </div>
+        <p class="act-nota">Recorre la basílica nueva, la antigua y el Pocito. Hay misas; respeta los accesos.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">17:50</span>
+          <p class="act-title">Metro a Tlatelolco</p>
+        </div>
+        <p class="act-lugar">Metro La Villa (L6) → Deportivo 18 de Marzo (L3) → Tlatelolco</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 15 min</span>
+          <span class="tag">🚇 Metro L6 + L3</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">18:10</span>
+          <p class="act-title">Plaza de las Tres Culturas</p>
+        </div>
+        <p class="act-lugar">Tlatelolco</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 45 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 Gratis</span>
+        </div>
+        <p class="act-nota">La plaza está abierta; el museo del sitio suele cerrar antes. Se ve muy bien con la luz del atardecer.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">19:15</span>
+          <p class="act-title">Regreso y cena</p>
+        </div>
+        <p class="act-lugar">Metro Tlatelolco → Hidalgo → Bellas Artes</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 25 min</span>
+          <span class="tag">🚇 Metro L3 + L2</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        <p class="act-nota">Cena cerca del hotel y a descansar.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="day" id="dia-4">
+    <div class="day-head">
+      <div class="day-num">4</div>
+      <div>
+        <h2>Condesa + Chapultepec</h2>
+        <p class="date">mié 30 de dic. 2026</p>
+      </div>
+    </div>
+    <p class="day-resumen">Tortas de chilaquiles con milanesa, zoológico, castillo y Museo de Antropología.</p>
+    <p class="day-nota">💡 Todo el día es en la misma zona. La Esquina del Chilaquil se llena y se acaba: llega antes de las 9. El museo cierra a las 17:00, por eso entra a las 14:30 y prioriza Mexica, Maya y la Piedra del Sol.</p>
+    <ol class="timeline">
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">07:45</span>
+          <p class="act-title">Salida a la Condesa</p>
+        </div>
+        <p class="act-lugar">Metrobús L1 sobre Insurgentes → Chilpancingo + caminata</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 30 min</span>
+          <span class="tag">🚇 Metrobús L1</span>
+          <span class="tag">💵 $6</span>
+        </div>
+        <p class="act-nota">Baja en Chilpancingo y camina 10 min a Alfonso Reyes 139.</p>
+      </li>
+      <li class="act t-comida">
+        <div class="act-top">
+          <span class="act-hora">08:30</span>
+          <p class="act-title">La Esquina del Chilaquil</p>
+        </div>
+        <p class="act-lugar">Alfonso Reyes 139, Hipódromo, Condesa</p>
+        <div class="meta">
+          <span class="tag tipo comida">🌮 Comida</span>
+          <span class="tag">⏱ 1 h</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 $150-220</span>
+        </div>
+        <p class="act-nota">La torta de chilaquiles con milanesa. Si quieres la experiencia completa, pide &quot;la Bomba&quot; (cochinita + milanesa). Hay fila.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">09:45</span>
+          <p class="act-title">Caminata a Chapultepec</p>
+        </div>
+        <p class="act-lugar">Condesa → Bosque de Chapultepec</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 25 min</span>
+          <span class="tag">🚇 A pie (25 min) o Uber (10 min)</span>
+          <span class="tag">💵 Gratis / $80</span>
+        </div>
+        <p class="act-nota">Entra por la zona del zoológico. Es un paseo bonito y baja la comida.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">10:15</span>
+          <p class="act-title">Zoológico de Chapultepec</p>
+        </div>
+        <p class="act-lugar">Bosque de Chapultepec</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 1 h 45 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 Gratis</span>
+        </div>
+        <p class="act-nota">Ve el panda, la zona de felinos y el herpetario. No hace falta recorrerlo todo.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">12:15</span>
+          <p class="act-title">Castillo de Chapultepec</p>
+        </div>
+        <p class="act-lugar">Cerro del Chapulín</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 1 h 30 min</span>
+          <span class="tag">🚇 A pie (15-20 min de subida) o trenecito</span>
+          <span class="tag">💵 ≈$100</span>
+        </div>
+        <p class="act-nota">Sube con calma; hay sombra. Recorre los jardines y las salas de historia.</p>
+      </li>
+      <li class="act t-comida">
+        <div class="act-top">
+          <span class="act-hora">13:45</span>
+          <p class="act-title">Comida rápida en el bosque</p>
+        </div>
+        <p class="act-lugar">Kioscos o restaurantes de Chapultepec</p>
+        <div class="meta">
+          <span class="tag tipo comida">🌮 Comida</span>
+          <span class="tag">⏱ 45 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 $200-300</span>
+        </div>
+        <p class="act-nota">No te metas a un restaurante largo: el museo cierra a las 17:00.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">14:30</span>
+          <p class="act-title">Museo Nacional de Antropología</p>
+        </div>
+        <p class="act-lugar">Av. Paseo de la Reforma s/n, Chapultepec</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 2 h 30 min</span>
+          <span class="tag">🚇 A pie (10 min)</span>
+          <span class="tag">💵 ≈$100</span>
+        </div>
+        <p class="act-nota">Ruta corta: Mexica (Piedra del Sol), Maya, Teotihuacán y Oaxaca. Si te atrapa, te quedas hasta el cierre.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">17:15</span>
+          <p class="act-title">Regreso al hotel</p>
+        </div>
+        <p class="act-lugar">Metro Chapultepec (L1) → Bellas Artes</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 30 min</span>
+          <span class="tag">🚇 Metro L1 + L2</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        <p class="act-nota">Cena temprano; mañana es Coyoacán y Xochimilco.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="day" id="dia-5">
+    <div class="day-head">
+      <div class="day-num">5</div>
+      <div>
+        <h2>Coyoacán + Xochimilco</h2>
+        <p class="date">jue 31 de dic. 2026</p>
+      </div>
+    </div>
+    <p class="day-resumen">Sopes en el mercado, paseo por Coyoacán y trajinera en Xochimilco. Regreso temprano.</p>
+    <p class="day-nota">💡 El 31 hay ambiente pero muchos museos cierran temprano; por eso el plan es plaza, mercado y trajinera. Vuelve al hotel a las 16:30: la noche es libre y el 1 de enero no se agenda nada.</p>
+    <ol class="timeline">
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">08:30</span>
+          <p class="act-title">Metro a Coyoacán</p>
+        </div>
+        <p class="act-lugar">Bellas Artes (L2) → Hidalgo (L3) → Coyoacán</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 35 min</span>
+          <span class="tag">🚇 Metro L2 + L3</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        <p class="act-nota">Baja en Coyoacán y camina 10 min al Jardín Centenario.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">09:15</span>
+          <p class="act-title">Centro de Coyoacán</p>
+        </div>
+        <p class="act-lugar">Jardín Centenario, Fuente de los Coyotes e iglesia de San Juan Bautista</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 1 h 30 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 Gratis</span>
+        </div>
+        <p class="act-nota">Paseo tranquilo, fotos y mercado. No entres a la Casa Azul si no llevas reserva.</p>
+      </li>
+      <li class="act t-comida">
+        <div class="act-top">
+          <span class="act-hora">10:45</span>
+          <p class="act-title">Sopes en el Mercado de Coyoacán</p>
+        </div>
+        <p class="act-lugar">Mercado de Coyoacán (puestos de sopes)</p>
+        <div class="meta">
+          <span class="tag tipo comida">🌮 Comida</span>
+          <span class="tag">⏱ 1 h</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 $120-180</span>
+        </div>
+        <p class="act-nota">Pide de pollo, chicharrón o picadillo. Es el antojo obligado del viaje.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">11:45</span>
+          <p class="act-title">Traslado a Xochimilco</p>
+        </div>
+        <p class="act-lugar">Coyoacán → Embarcadero Nuevo Nativitas</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 30 min</span>
+          <span class="tag">🚇 Uber/taxi 25 min o Metro L3 + camión</span>
+          <span class="tag">💵 $120-150</span>
+        </div>
+        <p class="act-nota">El taxi directo te deja en el embarcadero y te ahorra 40 min.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">12:30</span>
+          <p class="act-title">Trajinera en Xochimilco</p>
+        </div>
+        <p class="act-lugar">Embarcadero Nuevo Nativitas</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 2 h 30 min</span>
+          <span class="tag">🚇 Lancha</span>
+          <span class="tag">💵 ≈$600/hora por lancha</span>
+        </div>
+        <p class="act-nota">Negocia el precio y el tiempo antes de subir. Puedes llevar comida y bebida; hay música y antojitos en el canal.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">15:00</span>
+          <p class="act-title">Regreso al hotel</p>
+        </div>
+        <p class="act-lugar">Tren Ligero Xochimilco → Tasqueña + Metro L2 → Bellas Artes</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 1 h</span>
+          <span class="tag">🚇 Tren Ligero + Metro L2</span>
+          <span class="tag">💵 $8</span>
+        </div>
+        <p class="act-nota">Compra víveres para el 31 y el 1: muchos lugares cierran temprano.</p>
+      </li>
+      <li class="act t-descanso">
+        <div class="act-top">
+          <span class="act-hora">16:30</span>
+          <p class="act-title">Descanso y noche libre</p>
+        </div>
+        <p class="act-lugar">Hotel</p>
+        <div class="meta">
+          <span class="tag tipo descanso">🛌 Descanso</span>
+          <span class="tag">⏱ —</span>
+          
+          
+        </div>
+        <p class="act-nota">NADA agendado de noche. Cena tranquila, brindis y a dormir.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="day" id="dia-6">
+    <div class="day-head">
+      <div class="day-num">6</div>
+      <div>
+        <h2>Día bloqueado</h2>
+        <p class="date">vie 1 de ene. 2027</p>
+      </div>
+    </div>
+    <p class="day-resumen">Descanso total. No se agenda nada.</p>
+    <p class="day-nota">💡 1 de enero: museos y muchos comercios cerrados. Plan: dormir, caminar cerca del hotel y descansar.</p>
+    <p class="day-empty">Sin actividades agendadas.</p>
+  </section>
+
+  <section class="day" id="dia-7">
+    <div class="day-head">
+      <div class="day-num">7</div>
+      <div>
+        <h2>CU + Estadio Azteca + regreso</h2>
+        <p class="date">sáb 2 de ene. 2027</p>
+      </div>
+    </div>
+    <p class="day-resumen">Mañana de campus y estadio; tarde para maletas y salida.</p>
+    <p class="day-nota">💡 Si tu salida es antes de las 17:00, recorta CU a 1 h o quita el tour del Azteca. Deja mínimo 1 h 30 de colchón para llegar a la terminal o al aeropuerto.</p>
+    <ol class="timeline">
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">08:00</span>
+          <p class="act-title">Check-out y maletas en recepción</p>
+        </div>
+        <p class="act-lugar">Hotel</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 30 min</span>
+          
+          
+        </div>
+        <p class="act-nota">Deja todo empacado y las maletas guardadas.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">08:30</span>
+          <p class="act-title">Metro a Ciudad Universitaria</p>
+        </div>
+        <p class="act-lugar">Bellas Artes (L2) → Hidalgo (L3) → Universidad</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 40 min</span>
+          <span class="tag">🚇 Metro L2 + L3</span>
+          <span class="tag">💵 $5</span>
+        </div>
+        
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">09:15</span>
+          <p class="act-title">Ciudad Universitaria</p>
+        </div>
+        <p class="act-lugar">Biblioteca Central, Las Islas y Espacio Escultórico</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 1 h 45 min</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 Gratis</span>
+        </div>
+        <p class="act-nota">Campus abierto. Ve el mural de O'Gorman y camina por Las Islas; es la parte más fotogénica.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">11:15</span>
+          <p class="act-title">Camión al Estadio Azteca</p>
+        </div>
+        <p class="act-lugar">Av. Insurgentes → Estadio Azteca</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 30 min</span>
+          <span class="tag">🚇 Camión sobre Insurgentes</span>
+          <span class="tag">💵 $10-15</span>
+        </div>
+        <p class="act-nota">Pregunta al chofer si va al Estadio Azteca; casi todos los de Insurgentes pasan.</p>
+      </li>
+      <li class="act t-visita">
+        <div class="act-top">
+          <span class="act-hora">11:45</span>
+          <p class="act-title">Estadio Azteca</p>
+        </div>
+        <p class="act-lugar">Calzada de Tlalpan 3465</p>
+        <div class="meta">
+          <span class="tag tipo visita">📍 Visita</span>
+          <span class="tag">⏱ 1 h</span>
+          <span class="tag">🚇 A pie</span>
+          <span class="tag">💵 Tour ≈$200</span>
+        </div>
+        <p class="act-nota">Foto exterior obligada. Si hay tour disponible, entra al vestidor y al túnel; si no, con la vuelta exterior basta.</p>
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">12:45</span>
+          <p class="act-title">Regreso por maletas</p>
+        </div>
+        <p class="act-lugar">Tren Ligero Estadio Azteca → Tasqueña + Metro L2 → Bellas Artes</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 45 min</span>
+          <span class="tag">🚇 Tren Ligero + Metro L2</span>
+          <span class="tag">💵 $8</span>
+        </div>
+        
+      </li>
+      <li class="act t-traslado">
+        <div class="act-top">
+          <span class="act-hora">13:45</span>
+          <p class="act-title">Comida rápida y salida</p>
+        </div>
+        <p class="act-lugar">Centro Histórico → terminal / aeropuerto</p>
+        <div class="meta">
+          <span class="tag tipo traslado">🚇 Traslado</span>
+          <span class="tag">⏱ 1 h</span>
+          <span class="tag">🚇 Metro / Uber</span>
+          <span class="tag">💵 $5-250</span>
+        </div>
+        <p class="act-nota">Recoge maletas, come algo y sal con 1 h 30 de colchón.</p>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>🎊 Fin de año en CDMX · dom 27 dic – sáb 2 ene</p>
+    <p>Itinerario armado para transporte público. Verifica horarios y precios antes de salir.</p>
+  </footer>
+</div>
+</body>
+</html>
